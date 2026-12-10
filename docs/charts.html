@@ -318,6 +318,7 @@
         },
         rightPriceScale: {
           borderColor: theme.border,
+          mode: LightweightCharts.PriceScaleMode.Logarithmic,
         },
         timeScale: {
           borderColor: theme.border,
@@ -378,7 +379,7 @@
             value,
           };
         })
-        .filter((row) => row.status === "ok" && row.date && Number.isFinite(row.time) && Number.isFinite(row.value))
+        .filter((row) => row.status === "ok" && row.date && Number.isFinite(row.time) && Number.isFinite(row.value) && row.value > 0)
         .sort((a, b) => a.time - b.time);
     }
 
